@@ -21,6 +21,11 @@ let package = Package(
             name: "Qwen3ASR",
             targets: ["Qwen3ASR"]
         ),
+        // The CoreML forced aligner alone: links CoreML and Accelerate, never MLX.
+        .library(
+            name: "Qwen3ForcedAlignerCoreML",
+            targets: ["Qwen3ForcedAlignerCoreML"]
+        ),
         .library(
             name: "CohereTranscribeASR",
             targets: ["CohereTranscribeASR"]
@@ -248,10 +253,10 @@ let package = Package(
         .package(url: "https://github.com/ml-explore/mlx-swift", from: "0.30.0"),
         // Generic LLM runtime (loads standard HF MLX models: Qwen3, Gemma, Llama, …) — backs the
         // larger on-device chat model. The MLXLLM/MLXLMCommon libraries moved here from
-        // mlx-swift-examples. Pins mlx-swift .upToNextMinor(0.31.4), compatible with ours.
-        // Pin the stable release matched to MLX Swift 0.31.4. Tracking the upstream
+        // mlx-swift-examples. Pins mlx-swift .upToNextMinor(0.32.3), compatible with ours.
+        // Pin the stable release matched to MLX Swift 0.32.3. Tracking the upstream
         // main branch made clean release and Homebrew builds non-reproducible.
-        .package(url: "https://github.com/ml-explore/mlx-swift-lm", exact: "3.31.4"),
+        .package(url: "https://github.com/ml-explore/mlx-swift-lm", exact: "3.32.3"),
         .package(url: "https://github.com/apple/swift-argument-parser", from: "1.5.0"),
         .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", exact: "0.12.1"),
         .package(url: "https://github.com/apple/swift-system.git", from: "1.8.0"),
@@ -303,9 +308,14 @@ let package = Package(
             ]
         ),
         .target(
+            name: "Qwen3ForcedAlignerCoreML",
+            dependencies: ["AudioCommon"]
+        ),
+        .target(
             name: "Qwen3ASR",
             dependencies: [
                 "AudioCommon",
+                "Qwen3ForcedAlignerCoreML",
                 "MLXCommon",
                 "SpeechVAD",
                 .product(name: "MLX", package: "mlx-swift"),

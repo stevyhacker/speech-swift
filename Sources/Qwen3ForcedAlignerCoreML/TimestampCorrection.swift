@@ -114,7 +114,7 @@ public enum TimestampCorrection {
 
     /// Find a longest nondecreasing subsequence with Qwen's earliest-index ties.
     /// Prefix maxima over timestamp ranks keep the search O(n log n).
-    static func longestNondecreasingSubsequencePositions(_ arr: [Int]) -> [Int] {
+    package static func longestNondecreasingSubsequencePositions(_ arr: [Int]) -> [Int] {
         guard !arr.isEmpty else { return [] }
 
         let values = Set(arr).sorted()
